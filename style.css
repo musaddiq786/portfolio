@@ -184,12 +184,12 @@ section { padding:96px 5%; }
 .r-bul { color:#555; font-size:10.5px; padding-left:9px; line-height:1.65; margin-bottom:2px; }
 .resume-right { display:flex; flex-direction:column; gap:1.2rem; min-width:0; }
 .resume-info-card { padding:20px; }
-.resume-info-card h4 { font-weight:700; font-size:.92rem; margin-bottom:12px; }
+.resume-info-card h3 { font-weight:700; font-size:.92rem; margin-bottom:12px; }
 .resume-highlights { list-style:none; display:flex; flex-direction:column; gap:.6rem; }
 .resume-highlights li { display:flex; gap:8px; align-items:flex-start; color:var(--muted); font-size:.83rem; line-height:1.5; }
 .resume-highlights li::before { content:"✓"; color:var(--teal); font-weight:700; flex-shrink:0; }
 .tip-card { padding:18px 20px; }
-.tip-card h4 { font-size:.88rem; font-weight:700; color:var(--text); margin-bottom:8px; }
+.tip-card h3 { font-size:.88rem; font-weight:700; color:var(--text); margin-bottom:8px; }
 .tip-card p { color:var(--muted); font-size:.82rem; line-height:1.6; }
 
 /* ── CONTACT ── */
@@ -241,6 +241,9 @@ footer strong { color:var(--text); font-weight:600; }
   .contact-links { flex-direction:column; align-items:stretch; }
   .contact-item { justify-content:center; }
   .resume-body { max-height:360px; padding:16px; }
+}
+@media (hover:none), (pointer:coarse) {
+  #snake { display:none; }
 }
 @media (prefers-reduced-motion:reduce) {
   html { scroll-behavior:auto; }

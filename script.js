@@ -35,7 +35,8 @@
 
   /* ── Cursor snake ── */
   var canvas = document.getElementById('snake');
-  if (!canvas || reduced) return;
+  var touchOnly = window.matchMedia('(hover: none), (pointer: coarse)').matches;
+  if (!canvas || reduced || touchOnly) return;
   var ctx = canvas.getContext('2d');
   var N = 40;
   var W = 0, H = 0, dpr = 1;
