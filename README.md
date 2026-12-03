@@ -25,6 +25,8 @@ It is designed to be clean, responsive, and accessible across desktop and mobile
 ## ✨ Features
 
 - Responsive Design
+- Dark, minimal theme
+- Cursor-following snake across the whole page
 - Modern UI/UX
 - Smooth Animations
 - Project Showcase
@@ -72,6 +74,8 @@ Simply open `index.html` in your browser.
 portfolio/
 │
 ├── index.html
+├── style.css
+├── script.js
 ├── README.md
 ├── Musaddiq_Mubin_Resume_v2.pdf
 └── assets/
