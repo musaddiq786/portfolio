@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="Case study: House Price Prediction, a Linear Regression model trained on the 1990 California Housing dataset with a Streamlit app. Test R2 0.576."/>
+<title>House Price Prediction | Case Study | Musaddiq Mubin Boat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"></noscript>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="cs-bar">
+  <a href="../index.html#projects" class="cs-back">← Back to projects</a>
+  <a href="../index.html" class="logo">Musaddiq.</a>
+</header>
+
+<main class="cs">
+  <article class="cs-inner">
+
+    <p class="section-eyebrow">Case study</p>
+    <h1 class="cs-title">House Price Prediction</h1>
+    <p class="cs-lead">A machine learning project that estimates the median house value of an area from eight facts about it, using Linear Regression. It covers the whole workflow, from cleaning the data to a Streamlit app that gives an estimate.</p>
+
+    <figure class="cs-hero"><img src="thumbs/house-price.jpg" alt="House Price Prediction System dashboard with model performance metrics"></figure>
+
+    <ul class="cs-meta">
+      <li><span>Type</span>Personal ML project</li>
+      <li><span>Year</span>2026</li>
+      <li><span>Data</span>California Housing, 1990 US Census</li>
+      <li><span>Built with</span>Python, Scikit-Learn, Streamlit</li>
+    </ul>
+
+    <div class="project-links cs-actions">
+      <a href="https://github.com/musaddiq786/house-price-prediction" target="_blank" rel="noopener" class="project-link">GitHub repository →</a>
+    </div>
+
+    <section class="cs-sec">
+      <h2>The problem</h2>
+      <p>Given a few facts about a neighbourhood (income, house age, rooms, population and location), estimate the median house value there.</p>
+      <p>The data comes from the 1990 US Census, so the model estimates 1990 California prices for census areas. It does not give today's market prices and it is not a valuation tool.</p>
+    </section>
+
+    <section class="cs-sec">
+      <h2>What I built</h2>
+      <ul class="cs-list">
+        <li><strong>Data cleaning.</strong> Handles text stored as numbers, infinite values, missing prices, prices of zero or less, and duplicate rows. The California data has none of these problems, so I tested the code on deliberately damaged data.</li>
+        <li><strong>Exploration.</strong> Seven charts covering the price distribution, correlations, feature distributions and the most important features. All of them use the training rows only.</li>
+        <li><strong>One pipeline.</strong> A single scikit-learn <code>Pipeline</code> holds imputation, scaling, encoding and the model, so the saved file is complete and nothing from the test data leaks into training.</li>
+        <li><strong>Evaluation.</strong> R², MAE, MSE and RMSE on data the model never saw during training.</li>
+        <li><strong>Streamlit app.</strong> A dashboard page with the metrics and charts, and a prediction page where you enter the eight features. It checks inputs and shows clear errors. It needs only the saved model, not the dataset.</li>
+      </ul>
+    </section>
+
+    <section class="cs-sec">
+      <h2>Results</h2>
+      <p>I used 80% of the 20,640 rows for training (16,512) and 20% for testing (4,128), with a fixed random seed. The test set was used once, after training. The numbers are written by the training script, not typed in by hand.</p>
+      <ol class="cs-flow">
+        <li><strong>R² = 0.5758</strong><span>The model explains about 58% of the variation in prices. On the training rows R² is 0.6126, close to the test value, so the model is not overfitting.</span></li>
+        <li><strong>MAE about $53,320</strong><span>The average size of the error.</span></li>
+        <li><strong>RMSE about $74,558</strong><span>A typical error, with large errors weighted more.</span></li>
+      </ol>
+    </section>
+
+    <section class="cs-sec">
+      <h2>What I found</h2>
+      <ul class="cs-list">
+        <li><strong>Income matters most.</strong> Median income has by far the strongest link with price (correlation +0.69). Rooms, latitude and house age are weak.</li>
+        <li><strong>Prices are capped.</strong> 965 rows (4.7%) sit exactly at $500,001, so the model cannot reproduce the top of the range.</li>
+        <li><strong>The model underfits.</strong> A straight-line model leaves a lot of price variation unexplained. Fifteen test predictions came out below zero.</li>
+        <li><strong>Outliers hurt linear models.</strong> One test row has extreme inputs (about 133 rooms per household in an area of 36 people) and gets a prediction of about $1,150,000 against an actual $162,500.</li>
+        <li><strong>Single weights are not causes.</strong> Latitude and longitude are strongly correlated, and so are rooms and bedrooms, so the model splits their effect between them. That is why average rooms has a negative weight even though its plain correlation with price is positive.</li>
+      </ul>
+    </section>
+
+    <section class="cs-sec">
+      <h2>Tech stack</h2>
+      <p>Python, Pandas, NumPy, Scikit-Learn, Matplotlib, Seaborn, Streamlit and Joblib. The dataset is loaded with <code>fetch_california_housing</code> from scikit-learn.</p>
+    </section>
+
+    <section class="cs-sec">
+      <h2>Limitations</h2>
+      <ul class="cs-list">
+        <li>The data is from 1990 and each row is a census area, not a single house. The estimates are not current prices.</li>
+        <li>Linear Regression assumes straight-line relationships. It cannot capture effects like an expensive coast and a cheaper inland beyond a linear tilt.</li>
+        <li>Outliers were reported but not removed, because they are real records.</li>
+        <li>The app is not deployed. You run it locally, or deploy it yourself on Streamlit Community Cloud.</li>
+        <li>The project has no automated test suite yet. The checks I ran during development are listed in the README.</li>
+      </ul>
+    </section>
+
+    <section class="cs-sec">
+      <h2>What I would do next</h2>
+      <p>Try models that capture non-linear effects, such as gradient boosting, and compare them with Linear Regression. Add features like distance to the coast, and handle the price cap.</p>
+      <div class="project-links cs-actions">
+        <a href="https://github.com/musaddiq786/house-price-prediction" target="_blank" rel="noopener" class="project-link">View source on GitHub →</a>
+      </div>
+    </section>
+
+  </article>
+</main>
+
+<footer>
+  Designed &amp; built by <strong>Musaddiq Mubin Boat</strong> · 2026
+</footer>
+
+</body>
+</html>

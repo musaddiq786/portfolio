@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="Case study: Amazon Review Sentiment Analysis, a TF-IDF and Logistic Regression classifier that labels reviews positive or negative with 86% test accuracy on a balanced sample of 10,000 real reviews."/>
+<title>Amazon Review Sentiment Analysis | Case Study | Musaddiq Mubin Boat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"></noscript>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="cs-bar">
+  <a href="../index.html#projects" class="cs-back">← Back to projects</a>
+  <a href="../index.html" class="logo">Musaddiq.</a>
+</header>
+
+<main class="cs">
+  <article class="cs-inner">
+
+    <p class="section-eyebrow">Case study</p>
+    <h1 class="cs-title">Amazon Review Sentiment Analysis</h1>
+    <p class="cs-lead">A machine learning project that reads the text of an Amazon product review and predicts whether the reviewer was satisfied or dissatisfied. It also has a command-line prompt where you can type your own review.</p>
+
+    <figure class="cs-hero"><img src="thumbs/amazon-sentiment.jpg" alt="Bar chart comparing Logistic Regression and Naive Bayes on accuracy, precision, recall and F1"></figure>
+
+    <ul class="cs-meta">
+      <li><span>Type</span>Personal NLP project</li>
+      <li><span>Year</span>2026</li>
+      <li><span>Data</span>10,000 real reviews</li>
+      <li><span>Built with</span>Python, Scikit-Learn</li>
+    </ul>
+
+    <div class="project-links cs-actions">
+      <a href="https://github.com/musaddiq786/amazon-review-sentiment-analysis" target="_blank" rel="noopener" class="project-link">GitHub repository →</a>
+    </div>
+
+    <section class="cs-sec">
+      <h2>The problem</h2>
+      <p>Online stores receive thousands of reviews and nobody can read them all. Star ratings help, but the text carries the detail. The task is to predict from the text alone whether a reviewer gave 4–5 stars (positive) or 1–2 stars (negative).</p>
+    </section>
+
+    <section class="cs-sec">
+      <h2>What I built</h2>
+      <ol class="cs-flow">
+        <li><strong>Clean the text</strong><span>Remove HTML and links, lowercase, spell out negations ("don't" becomes "do not"), and drop empty and duplicate reviews. Spelling out negations matters because the model reads words separately, so "not good" would otherwise look like "good".</span></li>
+        <li><strong>Turn text into numbers</strong><span>TF-IDF with 20,000 features, single words and two-word phrases, ignoring terms that appear in only one review. The stop-word list keeps words like "not" and "never".</span></li>
+        <li><strong>Compare two models</strong><span>Logistic Regression and Multinomial Naive Bayes, scored with 5-fold cross-validation on the training data only. The one with the higher F1 is kept.</span></li>
+        <li><strong>Test once</strong><span>The chosen model is evaluated on the held-out test set a single time, at the end. The vectorizer learns its vocabulary from the training reviews only.</span></li>
+        <li><strong>Predict</strong><span>A command-line prompt returns Positive or Negative with the model's confidence, and rejects input that has no usable words.</span></li>
+      </ol>
+    </section>
+
+    <section class="cs-sec">
+      <h2>Data</h2>
+      <p>The results come from a sample of the English part of the Multilingual Amazon Reviews Corpus on Hugging Face (<code>SetFit/amazon_reviews_multi_en</code>): 10,000 reviews, 2,000 for each star rating. Three-star reviews are removed because the task has two classes. After preparation 7,992 reviews remained, 6,393 for training and 1,599 for testing.</p>
+      <p>The corpus is for non-commercial research, so the downloaded file is not in the repository. A download script fetches it. The repository's default sample file is synthetic, and the README says so.</p>
+    </section>
+
+    <section class="cs-sec">
+      <h2>Results</h2>
+      <p>On the held-out test set, Logistic Regression reached:</p>
+      <ul class="cs-list">
+        <li><strong>Accuracy 0.8612</strong>, about 86% of unseen reviews classified correctly.</li>
+        <li><strong>Precision 0.8657, recall 0.8548, F1 0.8602.</strong></li>
+        <li><strong>Confusion matrix:</strong> 694 negative and 683 positive reviews correct, 106 negative reviews predicted as positive and 116 positive reviews predicted as negative.</li>
+      </ul>
+      <p style="margin-top:.9rem">In cross-validation Logistic Regression scored F1 0.8458 against 0.8408 for Naive Bayes. The gap is about 0.005, so the choice between them is a close call.</p>
+    </section>
+
+    <section class="cs-sec">
+      <h2>Tech stack</h2>
+      <p>Python, Pandas, NumPy, Scikit-Learn, Matplotlib and Joblib. It runs in VS Code or Google Colab.</p>
+    </section>
+
+    <section class="cs-sec">
+      <h2>Limitations</h2>
+      <ul class="cs-list">
+        <li>The sample is balanced, with equal numbers of each star rating. Real Amazon traffic is mostly positive, so accuracy on real traffic would be measured differently.</li>
+        <li>It is a sample of 10,000 reviews, not the whole corpus, and it has only text and rating, with no product information.</li>
+        <li>I did not tune hyperparameters.</li>
+        <li>Confidence is the model's own probability, not a guarantee. It can be confidently wrong, and mixed or sarcastic reviews are hard for it. The README shows "It is okay but not great" as a low-confidence case.</li>
+        <li>It handles two classes only. Neutral reviews are excluded.</li>
+        <li>There is no web app and no automated test suite.</li>
+      </ul>
+    </section>
+
+    <section class="cs-sec">
+      <h2>What I would do next</h2>
+      <p>Tune the models, handle the three-class problem, train on the full corpus with an unbalanced test sample, and try a linear SVM or a pre-trained language model.</p>
+      <div class="project-links cs-actions">
+        <a href="https://github.com/musaddiq786/amazon-review-sentiment-analysis" target="_blank" rel="noopener" class="project-link">View source on GitHub →</a>
+      </div>
+    </section>
+
+  </article>
+</main>
+
+<footer>
+  Designed &amp; built by <strong>Musaddiq Mubin Boat</strong> · 2026
+</footer>
+
+</body>
+</html>
