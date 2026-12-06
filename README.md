@@ -1,123 +1,83 @@
-# 👋 Hi, I'm Musaddiq Mubin Boat
+# Musaddiq Mubin Boat: Portfolio
 
-A Computer Science (AI & ML) student passionate about building AI-powered applications, modern web experiences, and exploring DevOps & MLOps.
+Source code for my personal portfolio website. I am a third-year B.E. Computer Science (AI & ML) student at Gharda Institute of Technology, Lavel, building AI-powered applications and web projects and learning DevOps and cloud.
 
-## 🌐 Live Portfolio
-
-🔗 **Website:** https://musaddiqboat.netlify.app/
-
-## 📖 About
-
-This repository contains the source code for my personal portfolio website.
-
-The portfolio showcases:
-
-- 🚀 Projects
-- 💻 Technical Skills
-- 📜 Certifications
-- 📄 Resume
-- 📬 Contact Information
-
-It is designed to be clean, responsive, and accessible across desktop and mobile devices.
+**Live site:** https://musaddiqboat.netlify.app/
 
 ---
 
-## ✨ Features
+## What the site contains
 
-- Responsive Design
+- About, education, skills and tech stack
+- **Projects**, each with a thumbnail and a written case study
+- Certifications and achievements, with images of the certificates
+- Resume preview and PDF download
+- Contact and social links
+
+## Projects and case studies
+
+Each case study explains the problem, what was built, the tech used, the results where there are real numbers, and the limitations.
+
+| Project | Case study |
+|---|---|
+| Silent Dropout Predictor | [projects/silent-dropout-predictor.html](projects/silent-dropout-predictor.html) |
+| Urban Flood Intelligence (PS08) | [projects/urban-flood-intelligence.html](projects/urban-flood-intelligence.html) |
+| Frappes Culture Digital Menu | [projects/frappes-culture.html](projects/frappes-culture.html) |
+| Rumasa Culture | [projects/rumasa-culture.html](projects/rumasa-culture.html) |
+| House Price Prediction | [projects/house-price-prediction.html](projects/house-price-prediction.html) |
+| Amazon Review Sentiment Analysis | [projects/amazon-review-sentiment-analysis.html](projects/amazon-review-sentiment-analysis.html) |
+
+Sales Data Analysis is listed on the home page and links to its GitHub repository.
+
+## Features
+
+- Responsive layout for desktop and mobile
 - Dark, minimal theme
-- Cursor-following snake across the whole page
-- Modern UI/UX
-- Smooth Animations
-- Project Showcase
-- Resume Download
-- Social Media Links
-- Mobile Friendly
-- Fast Loading
+- Cursor-following snake animation (turned off on touch devices and for visitors who prefer reduced motion)
+- Scroll-reveal animations
+- Project case study pages that share one stylesheet
+- Certificate thumbnails that open the full image
 
----
+## Tech stack
 
-## 🛠️ Tech Stack
+- HTML5, CSS3 and vanilla JavaScript, with no framework and no build step
+- Hosted on Netlify
+- Git and GitHub
 
-- HTML5
-- CSS3
-- JavaScript
-- Netlify
-- Git
-- GitHub
-
----
-
-## 🚀 Getting Started
-
-Clone the repository
+## Run locally
 
 ```bash
 git clone https://github.com/musaddiq786/portfolio.git
-```
-
-Open the project folder
-
-```bash
 cd portfolio
 ```
 
-Run locally
+Open `index.html` in a browser. No install is needed.
 
-Simply open `index.html` in your browser.
-
----
-
-## 📂 Project Structure
+## Project structure
 
 ```
 portfolio/
-│
-├── index.html
-├── style.css
-├── script.js
-├── README.md
+├── index.html                  Home page
+├── style.css                   Styles for all pages
+├── script.js                   Navigation, reveal animations, snake
 ├── Musaddiq_Mubin_Resume_v2.pdf
-└── assets/
+├── certificates/               Certificate images
+└── projects/
+    ├── *.html                  One case study page per project
+    └── thumbs/                 Project thumbnail images
 ```
 
----
+## Adding a new project
 
-## 📸 Preview
+1. Copy an existing page in `projects/` and fill in the sections from the project's repository.
+2. Add a thumbnail (about 1000 px wide, under 150 KB) to `projects/thumbs/`.
+3. Add a card to the projects grid in `index.html` and link it to the new page.
 
-Visit the live website:
+## Connect
 
-👉 https://musaddiqboat.netlify.app/
+- LinkedIn: https://www.linkedin.com/in/musaddiq-boat-a38b49375/
+- GitHub: https://github.com/musaddiq786
 
----
+## License
 
-## 🎯 Future Improvements
-
-- Dark/Light Theme Toggle
-- Blog Section
-- Project Filtering
-- Interactive Timeline
-- More AI Projects
-- Performance Optimization
-
----
-
-## 🤝 Connect With Me
-
-**LinkedIn**
-
-https://www.linkedin.com/in/musaddiq-boat-a38b49375/
-
-**GitHub**
-
-https://github.com/musaddiq786
-
----
-
-## 📄 License
-
-This project is licensed under the MIT License.
-
----
-
-⭐ If you like this project, consider giving it a star!
+The code in this repository is released under the MIT License. Project names, images and certificates belong to their respective owners.
