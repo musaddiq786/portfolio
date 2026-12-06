@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="Case study: Urban Flood Intelligence, a bilingual dashboard that gives each hexagonal city area an explainable 0-100 flood-risk score, raises alerts, and keeps accepting data during a database outage. Built for CODEBITS 4.0 (PS08) with synthetic data."/>
+<title>Urban Flood Intelligence | Case Study | Musaddiq Mubin Boat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"></noscript>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="cs-bar">
+  <a href="../index.html#projects" class="cs-back">← Back to projects</a>
+  <a href="../index.html" class="logo">Musaddiq.</a>
+</header>
+
+<main class="cs">
+  <article class="cs-inner">
+
+    <p class="section-eyebrow">Case study</p>
+    <h1 class="cs-title">Urban Flood Intelligence</h1>
+    <p class="cs-lead">A bilingual (English and Marathi) dashboard that scores flood risk for each small area of a city, explains every score, and raises alerts. Built for the CODEBITS 4.0 hackathon, problem statement PS08.</p>
+
+    <figure class="cs-hero"><img src="thumbs/flood-risk.jpg" alt="Urban Flood Intelligence dashboard overview with demo data"></figure>
+
+    <ul class="cs-meta">
+      <li><span>Type</span>Hackathon project</li>
+      <li><span>Event</span>CODEBITS 4.0, March 2026</li>
+      <li><span>Status</span>Runs locally with Docker</li>
+      <li><span>Data</span>Synthetic demo data only</li>
+    </ul>
+
+    <div class="project-links cs-actions">
+      <a href="https://github.com/musaddiq786/urban-flood-intelligence" target="_blank" rel="noopener" class="project-link">GitHub repository →</a>
+    </div>
+
+    <section class="cs-sec">
+      <h2>The problem</h2>
+      <p>Flood risk in a city depends on several signals at once: rain, water level, terrain, drainage, past floods and citizen reports. They often arrive late, incomplete or from different places.</p>
+      <p>The goal was to combine them into one score per area, so that an operator can see where attention is needed and why. The score also needed to show when it rests on weak or missing data.</p>
+    </section>
+
+    <section class="cs-sec">
+      <h2>What I built</h2>
+      <ul class="cs-list">
+        <li><strong>Per-area scoring.</strong> The city is divided into H3 hexagons. Each gets a 0–100 score from six inputs: rainfall, water level, elevation, drainage, past floods and citizen complaints.</li>
+        <li><strong>Explanations in two languages.</strong> Each score shows which factors added how many points, and which data is missing or old, in English and Marathi.</li>
+        <li><strong>Missing data is never "safe".</strong> Missing factors are left out and the rest are re-scaled. The area gets a lower confidence and a "Low confidence" badge.</li>
+        <li><strong>Alerts.</strong> Alerts move through Active, Acknowledged and Resolved states, with notes and a full history.</li>
+        <li><strong>Offline spool.</strong> Incoming records are first written to a local SQLite queue, then stored in PostgreSQL by a worker with retries. Records survive a database outage and are not stored twice.</li>
+        <li><strong>Live updates and dashboard.</strong> Open browsers get updates over Server-Sent Events. Pages cover overview, map, alerts, analytics, model settings, data sources and a guide.</li>
+        <li><strong>Security basics.</strong> Argon2id password hashing, JWT access tokens with rotating refresh tokens, three roles (Viewer, Operator, Admin), login rate limiting and an audit log.</li>
+      </ul>
+    </section>
+
+    <section class="cs-sec">
+      <h2>How the score works</h2>
+      <p>The score is a weighted formula, not a machine-learning model: each factor's score is multiplied by its weight and the results are added up.</p>
+      <ol class="cs-flow">
+        <li><strong>Weights</strong><span>Default weights are rainfall 30, water level 20, elevation 15, drainage 15, past floods 15 and complaints 5. Categories are Low 0–24, Moderate 25–49, High 50–74 and Critical 75–100.</span></li>
+        <li><strong>Caps</strong><span>Without a live rainfall or water-level reading, a score is capped at 49. A score based on a single data type is capped at 49 as well.</span></li>
+        <li><strong>Confidence</strong><span>Confidence is how much of the weight is available multiplied by how fresh the data is. Below 50, the area is flagged "Low confidence".</span></li>
+        <li><strong>Alerts</strong><span>An alert opens when an area reaches the alert category (default High) or its score rises by a set amount (default 15). Only one alert stays open per area.</span></li>
+      </ol>
+      <p style="margin-top:.9rem">Weights and thresholds are versioned, so each stored score points to the settings that produced it.</p>
+    </section>
+
+    <section class="cs-sec">
+      <h2>Tech stack and why</h2>
+      <ul class="cs-list">
+        <li><strong>FastAPI, SQLAlchemy (async), PostgreSQL with PostGIS.</strong> An async Python API with a database that understands map data. H3 and Shapely handle the hexagon geometry.</li>
+        <li><strong>SQLite spool.</strong> A simple local file queue that keeps accepting data when PostgreSQL is down.</li>
+        <li><strong>React, TypeScript, Vite, Tailwind, Leaflet, Recharts, i18next.</strong> The dashboard, the map, the charts and the English and Marathi text.</li>
+        <li><strong>Docker Compose and nginx.</strong> One command starts the database, the API and the frontend.</li>
+        <li><strong>pytest, Vitest, ruff, mypy, ESLint.</strong> Tests and checks on both sides.</li>
+      </ul>
+      <p style="margin-top:.9rem">The backend is one FastAPI process (a modular monolith) with background tasks for the spool worker and score recalculation.</p>
+    </section>
+
+    <section class="cs-sec">
+      <h2>Testing</h2>
+      <p>The repository README lists the results of its latest verification run: 87 frontend tests passed, the frontend type check, lint and production build passed, and 98 backend tests that need no database passed. The backend authentication, health and realtime test groups also passed. The README states that the rest of the backend suite was not re-run in that check, so no result is claimed for it.</p>
+    </section>
+
+    <section class="cs-sec">
+      <h2>Limitations</h2>
+      <ul class="cs-list">
+        <li>All bundled geography and data are made up. No real government data source is connected, and the dashboard shows a "DEMO / SIMULATED" banner.</li>
+        <li>This is decision support, not a flood forecast or an official warning. The weights are not calibrated against real floods.</li>
+        <li>With sparse data, scores and alerts are limited on purpose. An area with low confidence does not open a new alert, except when current rainfall and water level both reach the alert level.</li>
+        <li>The rate limiter and the live-update replay buffer are in memory, so the API must run with one worker. Redis is only used for a health check.</li>
+        <li>Alert reason texts come from the backend in English only.</li>
+        <li>Map tiles need internet access (OpenStreetMap).</li>
+      </ul>
+    </section>
+
+    <section class="cs-sec">
+      <h2>Run it</h2>
+      <p>There is no hosted demo. The README explains how to start the whole stack with Docker Compose, load the synthetic demo scenario and sign in.</p>
+      <div class="project-links cs-actions">
+        <a href="https://github.com/musaddiq786/urban-flood-intelligence" target="_blank" rel="noopener" class="project-link">GitHub repository →</a>
+      </div>
+    </section>
+
+  </article>
+</main>
+
+<footer>
+  Designed &amp; built by <strong>Musaddiq Mubin Boat</strong> · 2026
+</footer>
+
+</body>
+</html>

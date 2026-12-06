@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="Case study: Rumasa Culture, a single-page rental website for bridal and party wear, built with plain HTML, CSS and JavaScript."/>
+<title>Rumasa Culture | Case Study | Musaddiq Mubin Boat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"></noscript>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="cs-bar">
+  <a href="../index.html#projects" class="cs-back">← Back to projects</a>
+  <a href="../index.html" class="logo">Musaddiq.</a>
+</header>
+
+<main class="cs">
+  <article class="cs-inner">
+
+    <p class="section-eyebrow">Case study</p>
+    <h1 class="cs-title">Rumasa Culture</h1>
+    <p class="cs-lead">A single-page website for renting bridal and party wear. Visitors browse outfits, see the price for their rental days, and send a booking request.</p>
+
+    <figure class="cs-hero"><img src="thumbs/rumasa-culture.jpg" alt="Rumasa Culture home page: Wear It. Flaunt It. Return It."></figure>
+
+    <ul class="cs-meta">
+      <li><span>Type</span>Frontend project</li>
+      <li><span>Year</span>2025 – 2026</li>
+      <li><span>Status</span>Live on Netlify</li>
+      <li><span>Built with</span>HTML, CSS, JavaScript</li>
+    </ul>
+
+    <div class="project-links cs-actions">
+      <a href="https://rumasa-culture.netlify.app/" target="_blank" rel="noopener" class="project-link">🚀 Live Demo →</a>
+      <a href="https://github.com/musaddiq786/rumasa-culture" target="_blank" rel="noopener" class="project-link ghost">GitHub</a>
+    </div>
+
+    <section class="cs-sec">
+      <h2>The idea</h2>
+      <p>Outfits for weddings and parties are expensive and worn a few times. A rental site lets a customer pick an outfit, see what it costs for 1, 3 or 5 days, and book it without calling first.</p>
+      <p>I wanted to build the whole customer journey (browse, price, book, contact) as one fast page, with no framework and no backend of my own.</p>
+    </section>
+
+    <section class="cs-sec">
+      <h2>What I built</h2>
+      <ul class="cs-list">
+        <li><strong>Collection.</strong> A grid of outfits with search, a Bridal or Party Wear filter, and sorting by price.</li>
+        <li><strong>Quick view.</strong> A pop-up with outfit details, so the visitor does not leave the page.</li>
+        <li><strong>Price calculator.</strong> After choosing an outfit and 1, 3 or 5 days, the page shows the rent, the refundable deposit and the total.</li>
+        <li><strong>Booking form.</strong> Requests are emailed through Formspree, so no server of my own is needed.</li>
+        <li><strong>Wishlist.</strong> Saved outfits are kept in the browser's localStorage on the visitor's device.</li>
+        <li><strong>Size guide.</strong> A women's size chart (bust, waist, hip in inches) in a pop-up.</li>
+        <li><strong>WhatsApp button.</strong> A floating button for contacting the shop directly.</li>
+        <li><strong>FAQs and "How it works".</strong> Four steps (browse, book, flaunt, return) and answers on deposits, alterations and damage.</li>
+      </ul>
+    </section>
+
+    <section class="cs-sec">
+      <h2>Tech stack and why</h2>
+      <ul class="cs-list">
+        <li><strong>HTML5, CSS3 and vanilla JavaScript.</strong> A single <code>index.html</code> with no build step. It loads fast and anyone can open and read the code.</li>
+        <li><strong>Formspree.</strong> Delivers booking requests by email without a backend.</li>
+        <li><strong>Font Awesome and Google Fonts.</strong> Icons, plus Playfair Display and Open Sans for the look.</li>
+        <li><strong>Netlify.</strong> Free static hosting that redeploys when the repository changes.</li>
+      </ul>
+    </section>
+
+    <section class="cs-sec">
+      <h2>Quality work</h2>
+      <ul class="cs-list">
+        <li><strong>Responsive.</strong> The layout works on mobile, tablet and desktop.</li>
+        <li><strong>Accessible.</strong> ARIA labels, keyboard navigation and semantic HTML.</li>
+        <li><strong>Search-friendly.</strong> Meta descriptions, Open Graph tags and JSON-LD schema markup.</li>
+      </ul>
+    </section>
+
+    <section class="cs-sec">
+      <h2>Limitations</h2>
+      <ul class="cs-list">
+        <li>The catalogue has four sample outfits written directly into the page. There is no admin screen or database.</li>
+        <li>The availability checker is a demo. It does not check real stock or real bookings.</li>
+        <li>There is no online payment. Booking requests are only emailed to the shop.</li>
+        <li>The footer address and the Terms and Privacy links are still placeholders.</li>
+      </ul>
+    </section>
+
+    <section class="cs-sec">
+      <h2>Try it</h2>
+      <div class="project-links cs-actions">
+        <a href="https://rumasa-culture.netlify.app/" target="_blank" rel="noopener" class="project-link">🚀 Live Demo →</a>
+        <a href="https://github.com/musaddiq786/rumasa-culture" target="_blank" rel="noopener" class="project-link ghost">View source on GitHub</a>
+      </div>
+    </section>
+
+  </article>
+</main>
+
+<footer>
+  Designed &amp; built by <strong>Musaddiq Mubin Boat</strong> · 2026
+</footer>
+
+</body>
+</html>
