@@ -16,7 +16,7 @@ img { max-width:100%; }
 /* Snake canvas */
 #snake { position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:9999; }
 
-/* ── NAV ── */
+/* â”€â”€ NAV â”€â”€ */
 nav {
   position:fixed; top:0; left:0; right:0; z-index:1000; height:56px;
   display:flex; justify-content:space-between; align-items:center;
@@ -49,7 +49,7 @@ nav {
 .mobile-nav .m-resume-btn { margin-top:12px; text-align:center; border:1px solid var(--border); color:var(--text); padding:12px; border-radius:10px; }
 .mobile-nav .m-resume-btn:hover { border-color:var(--accent); color:var(--accent); }
 
-/* ── BUTTONS ── */
+/* â”€â”€ BUTTONS â”€â”€ */
 .btn-primary, .btn-outline, .dl-btn, .view-btn {
   display:inline-flex; align-items:center; justify-content:center; gap:8px;
   background:transparent; color:var(--text); border:1px solid #3a3a3a;
@@ -61,7 +61,7 @@ nav {
 }
 .dl-btn, .view-btn { padding:13px 22px; }
 
-/* ── HERO ── */
+/* â”€â”€ HERO â”€â”€ */
 #hero { position:relative; overflow:hidden; padding:130px 5% 90px; min-height:100vh; display:flex; align-items:center; }
 .hero-bg {
   position:absolute; top:0; left:0; right:0; height:340px; pointer-events:none;
@@ -96,7 +96,7 @@ nav {
 .social-link { width:38px; height:38px; border-radius:10px; border:1px solid var(--border); display:flex; align-items:center; justify-content:center; text-decoration:none; color:var(--muted); transition:border-color .2s, color .2s, transform .2s; }
 .social-link:hover { border-color:var(--teal); color:var(--teal); transform:translateY(-2px); }
 
-/* ── SECTIONS ── */
+/* â”€â”€ SECTIONS â”€â”€ */
 section { padding:96px 5%; }
 .section-inner { max-width:960px; margin:0 auto; }
 .section-eyebrow { font-size:0.72rem; font-weight:600; letter-spacing:0.16em; text-transform:uppercase; color:var(--teal); margin-bottom:.5rem; }
@@ -112,7 +112,7 @@ section { padding:96px 5%; }
   border-color:var(--teal); transform:translateY(-3px);
 }
 
-/* ── ABOUT ── */
+/* â”€â”€ ABOUT â”€â”€ */
 .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:3rem; align-items:start; }
 .about-text p { color:var(--muted); margin-bottom:.9rem; font-size:.95rem; }
 .info-list { list-style:none; display:flex; flex-direction:column; gap:.65rem; margin-top:1.3rem; }
@@ -125,14 +125,14 @@ section { padding:96px 5%; }
 .skill-tag:hover, .ptag:hover { border-color:var(--teal); color:var(--teal); }
 .ptag { font-size:.7rem; padding:3px 9px; }
 
-/* ── EDUCATION ── */
+/* â”€â”€ EDUCATION â”€â”€ */
 .edu-list { display:flex; flex-direction:column; gap:1rem; }
 .edu-card { padding:20px 24px; display:flex; justify-content:space-between; align-items:center; gap:1rem; }
 .edu-deg { font-weight:600; font-size:.95rem; margin-bottom:3px; }
 .edu-inst { color:var(--muted); font-size:.82rem; }
 .edu-year { border:1px solid var(--border); color:var(--muted); font-size:.74rem; font-weight:600; padding:4px 11px; border-radius:999px; white-space:nowrap; flex-shrink:0; }
 
-/* ── PROJECTS ── */
+/* â”€â”€ PROJECTS â”€â”€ */
 .projects-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1.2rem; }
 .project-card { position:relative; padding:24px; display:flex; flex-direction:column; gap:.85rem; }
 .project-icon { width:40px; height:40px; border-radius:10px; border:1px solid var(--border); background:#1d1d1d; display:flex; align-items:center; justify-content:center; font-size:1.2rem; }
@@ -148,22 +148,26 @@ section { padding:96px 5%; }
 .badge.live { color:var(--green); border-color:rgba(16,185,129,.4); }
 .badge.hackathon { color:var(--teal); border-color:rgba(20,184,166,.4); }
 
-/* ── CERTIFICATIONS ── */
+/* â”€â”€ CERTIFICATIONS â”€â”€ */
 .cert-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:1.1rem; }
 .cert-card { padding:20px; }
+.cert-thumb { display:block; margin:-4px 0 14px; border:1px solid var(--border); border-radius:8px; overflow:hidden; background:#0f0f0f; transition:border-color .2s, transform .2s; }
+.cert-thumb img { display:block; width:100%; aspect-ratio:7/5; object-fit:cover; object-position:top; }
+.cert-thumb:hover, .cert-thumb:focus-visible { border-color:var(--accent); transform:translateY(-2px); }
+.ach-thumb { margin:14px 0 0; max-width:340px; }
 .cert-icon { font-size:1.5rem; margin-bottom:8px; }
 .cert-title { font-weight:600; font-size:.9rem; margin-bottom:4px; }
 .cert-org { color:var(--muted); font-size:.77rem; overflow-wrap:anywhere; }
 .cert-date { color:var(--teal); font-size:.72rem; font-weight:600; margin-top:9px; }
 
-/* ── ACHIEVEMENTS ── */
+/* â”€â”€ ACHIEVEMENTS â”€â”€ */
 .ach-card { padding:26px; display:flex; gap:1.3rem; align-items:flex-start; }
 .ach-icon { font-size:1.7rem; width:54px; height:54px; border-radius:12px; border:1px solid var(--border); background:#1d1d1d; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
 .ach-title { font-weight:700; font-size:1.02rem; letter-spacing:-0.02em; margin-bottom:3px; }
 .ach-sub { color:var(--teal); font-size:.78rem; font-weight:600; margin-bottom:7px; }
 .ach-desc { color:var(--muted); font-size:.86rem; line-height:1.7; }
 
-/* ── RESUME ── */
+/* â”€â”€ RESUME â”€â”€ */
 .resume-wrap { display:grid; grid-template-columns:1fr 1fr; gap:2.2rem; align-items:start; }
 .resume-preview { overflow:hidden; min-width:0; }
 .resume-header { background:#1d1d1d; border-bottom:1px solid var(--border); padding:18px 22px; display:flex; justify-content:space-between; align-items:center; gap:1rem; }
@@ -189,12 +193,12 @@ section { padding:96px 5%; }
 .resume-info-card h3 { font-weight:700; font-size:.92rem; margin-bottom:12px; }
 .resume-highlights { list-style:none; display:flex; flex-direction:column; gap:.6rem; }
 .resume-highlights li { display:flex; gap:8px; align-items:flex-start; color:var(--muted); font-size:.83rem; line-height:1.5; }
-.resume-highlights li::before { content:"✓"; color:var(--teal); font-weight:700; flex-shrink:0; }
+.resume-highlights li::before { content:"âœ“"; color:var(--teal); font-weight:700; flex-shrink:0; }
 .tip-card { padding:18px 20px; }
 .tip-card h3 { font-size:.88rem; font-weight:700; color:var(--text); margin-bottom:8px; }
 .tip-card p { color:var(--muted); font-size:.82rem; line-height:1.6; }
 
-/* ── CONTACT ── */
+/* â”€â”€ CONTACT â”€â”€ */
 .contact-wrap { padding:56px 32px; text-align:center; }
 .contact-wrap:hover { transform:none; border-color:var(--border); }
 .contact-wrap h3 { font-size:clamp(1.6rem,4vw,2.2rem); font-weight:800; letter-spacing:-0.04em; margin-bottom:.7rem; }
@@ -206,14 +210,14 @@ section { padding:96px 5%; }
 footer { border-top:1px solid var(--border); text-align:center; padding:24px 5%; color:var(--muted); font-size:.78rem; }
 footer strong { color:var(--text); font-weight:600; }
 
-/* ── ANIMATIONS ── */
+/* â”€â”€ ANIMATIONS â”€â”€ */
 @keyframes fadeUp { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:none; } }
 .fade-up { animation:fadeUp .65s ease both; }
 .d1 { animation-delay:.1s; } .d2 { animation-delay:.2s; } .d3 { animation-delay:.3s; } .d4 { animation-delay:.4s; }
 .js .reveal { opacity:0; transform:translateY(18px); transition:opacity .7s ease, transform .7s ease; }
 .js .reveal.in { opacity:1; transform:none; }
 
-/* ── RESPONSIVE ── */
+/* â”€â”€ RESPONSIVE â”€â”€ */
 @media (max-width:900px) {
   .resume-wrap { grid-template-columns:1fr; }
   .resume-body { max-height:420px; }
