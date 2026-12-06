@@ -284,3 +284,11 @@ footer strong { color:var(--text); font-weight:600; }
 .cs-flow li::before { content:counter(step); grid-row:1 / span 2; width:28px; height:28px; border-radius:50%; border:1px solid var(--border); display:flex; align-items:center; justify-content:center; font-size:.78rem; font-weight:700; color:var(--teal); }
 .cs-flow strong { font-size:.92rem; }
 .cs-flow span { color:var(--muted); font-size:.88rem; line-height:1.65; }
+
+/* ── PROJECT THUMBNAILS ── */
+.project-card .badge { z-index:2; background:var(--card); }
+.project-thumb { display:block; border:1px solid var(--border); border-radius:8px; overflow:hidden; background:#0f0f0f; transition:border-color .2s; }
+.project-thumb img { display:block; width:100%; aspect-ratio:16/10; object-fit:cover; object-position:top left; }
+.project-thumb:hover, .project-thumb:focus-visible { border-color:var(--accent); }
+.cs-hero { margin:0 0 1.6rem; border:1px solid var(--border); border-radius:10px; overflow:hidden; }
+.cs-hero img { display:block; width:100%; }
