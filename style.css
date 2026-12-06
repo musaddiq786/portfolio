@@ -185,7 +185,7 @@ section { padding:96px 5%; }
 .r-sec { font-size:9.5px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:#2563a8; margin-bottom:7px; }
 .r-row { display:flex; justify-content:space-between; align-items:baseline; gap:8px; margin-bottom:2px; }
 .r-bold { font-weight:700; font-size:11.5px; }
-.r-date { color:#777; font-size:10px; flex-shrink:0; }
+.r-date { color:#666; font-size:10px; flex-shrink:0; }
 .r-sub { color:#666; font-size:10px; margin-bottom:7px; }
 .r-it { color:#555; font-size:9.5px; font-style:italic; margin-bottom:3px; }
 .r-bul { color:#555; font-size:10.5px; padding-left:9px; line-height:1.65; margin-bottom:2px; }
@@ -292,3 +292,6 @@ footer strong { color:var(--text); font-weight:600; }
 .project-thumb:hover, .project-thumb:focus-visible { border-color:var(--accent); }
 .cs-hero { margin:0 0 1.6rem; border:1px solid var(--border); border-radius:10px; overflow:hidden; }
 .cs-hero img { display:block; width:100%; }
+
+/* Skip rendering work for sections below the first screen until they are near the viewport */
+section:not(#hero) { content-visibility:auto; contain-intrinsic-size:auto 700px; }
