@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="Case study: Silent Dropout Predictor, a Streamlit dashboard that flags at-risk students with a Random Forest model, explains predictions with SHAP, and drafts outreach with Gemini and Twilio."/>
+<title>Silent Dropout Predictor | Case Study | Musaddiq Mubin Boat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"></noscript>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="cs-bar">
+  <a href="../index.html#projects" class="cs-back">← Back to projects</a>
+  <a href="../index.html" class="logo">Musaddiq.</a>
+</header>
+
+<main class="cs">
+  <article class="cs-inner">
+
+    <p class="section-eyebrow">Case study</p>
+    <h1 class="cs-title">Silent Dropout Predictor</h1>
+    <p class="cs-lead">A dashboard that helps faculty spot students who may be heading toward dropping out, shows why each student was flagged, and helps the mentor reach out.</p>
+
+    <ul class="cs-meta">
+      <li><span>Type</span>Personal project</li>
+      <li><span>Year</span>2025 – 2026</li>
+      <li><span>Status</span>Live demo (dummy data)</li>
+      <li><span>Built with</span>Python, Streamlit, Scikit-Learn</li>
+    </ul>
+
+    <div class="project-links cs-actions">
+      <a href="https://student-analytics-dashboard.streamlit.app/" target="_blank" rel="noopener" class="project-link">🚀 Live Demo →</a>
+      <a href="https://github.com/musaddiq786/Silent-Dropout-Predictor" target="_blank" rel="noopener" class="project-link ghost">GitHub</a>
+    </div>
+
+    <section class="cs-sec">
+      <h2>The problem</h2>
+      <p>Students rarely announce that they are struggling. Low attendance, falling marks and missed assignments tend to show up quietly before a student drops out. A mentor with a full class has no easy way to see who needs attention first.</p>
+      <p>This project tries to answer one question for a faculty member: which students need a conversation now, and why?</p>
+    </section>
+
+    <section class="cs-sec">
+      <h2>What I built</h2>
+      <p>A faculty login, then a four-tab dashboard. The faculty member uploads a CSV or Excel file of student records. The app predicts a risk level for every student.</p>
+      <ul class="cs-list">
+        <li><strong>Main Dashboard.</strong> Counts of total, high, medium and low risk students, a filterable roster, and a button to download the filtered report as CSV.</li>
+        <li><strong>Deep Analytics.</strong> A donut chart of the overall risk split and a bar chart comparing average attendance and marks for each risk group.</li>
+        <li><strong>Explainable AI.</strong> Pick a student and see which of their numbers pushed the prediction, using SHAP.</li>
+        <li><strong>Action Panel.</strong> For each student, draft a short, polite email with Google Gemini and open it in Gmail, or send an SMS alert to the parent through Twilio.</li>
+      </ul>
+    </section>
+
+    <section class="cs-sec">
+      <h2>How it works</h2>
+      <ol class="cs-flow">
+        <li><strong>Input</strong><span>CSV or XLSX with attendance (%), marks (/100) and assignments (/10) per student.</span></li>
+        <li><strong>Model</strong><span>A trained Random Forest classifier, loaded from <code>dropout_model.pkl</code>, predicts Low, Medium or High risk.</span></li>
+        <li><strong>Explain</strong><span>SHAP's tree explainer shows how each of the three inputs contributed for the selected student.</span></li>
+        <li><strong>Act</strong><span>Gemini drafts the email text. Twilio sends the SMS. The mentor clicks to send.</span></li>
+      </ol>
+    </section>
+
+    <section class="cs-sec">
+      <h2>Tech stack and why</h2>
+      <ul class="cs-list">
+        <li><strong>Streamlit.</strong> Turns a Python script into a web dashboard without a separate frontend, with custom CSS on top for styling.</li>
+        <li><strong>Scikit-Learn (Random Forest).</strong> Works well on small tabular data like attendance and marks, and is compatible with SHAP's tree explainer.</li>
+        <li><strong>SHAP.</strong> A teacher is more likely to trust, and act on, a flag when the reason is visible.</li>
+        <li><strong>Plotly, Matplotlib, Pandas.</strong> Charts, SHAP plots and data handling.</li>
+        <li><strong>Google Gemini and Twilio.</strong> Email drafting and SMS delivery, so the mentor does not start from a blank page.</li>
+      </ul>
+    </section>
+
+    <section class="cs-sec">
+      <h2>Problems I handled in the code</h2>
+      <ul class="cs-list">
+        <li><strong>AI quota limits.</strong> If the Gemini request fails because of a quota or rate error, the app falls back to a plain template email with the student's numbers, so the mentor can still send a message.</li>
+        <li><strong>SHAP output differs by version.</strong> The explanation code handles both list and array outputs. If SHAP fails, the tab shows a bar chart of the student's scores against the class average instead.</li>
+        <li><strong>API keys.</strong> Gemini and Twilio keys are typed into the sidebar at run time. They are not stored in the source code.</li>
+      </ul>
+    </section>
+
+    <section class="cs-sec">
+      <h2>Limitations</h2>
+      <ul class="cs-list">
+        <li>The data is dummy data made for the demo. No real student records are used.</li>
+        <li>The login is a demo gate with fixed credentials in the code. It is not real authentication.</li>
+        <li>The model uses only three inputs: attendance, marks and assignments.</li>
+        <li>The repository holds the trained model file but not the training notebook, so I have not published accuracy or other evaluation numbers.</li>
+        <li>The email and SMS features need your own Gemini and Twilio keys to run.</li>
+      </ul>
+    </section>
+
+    <section class="cs-sec">
+      <h2>Try it</h2>
+      <p>Open the live demo and sign in with the demo login shown on the page. Upload the sample file <code>silent_dropout_students_60.xlsx</code> from the GitHub repository to see the dashboard.</p>
+      <div class="project-links cs-actions">
+        <a href="https://student-analytics-dashboard.streamlit.app/" target="_blank" rel="noopener" class="project-link">🚀 Live Demo →</a>
+        <a href="https://github.com/musaddiq786/Silent-Dropout-Predictor" target="_blank" rel="noopener" class="project-link ghost">View source on GitHub</a>
+      </div>
+    </section>
+
+    <!-- Screenshots section goes here once images are added to /projects/img/ -->
+
+  </article>
+</main>
+
+<footer>
+  Designed &amp; built by <strong>Musaddiq Mubin Boat</strong> · 2026
+</footer>
+
+</body>
+</html>
